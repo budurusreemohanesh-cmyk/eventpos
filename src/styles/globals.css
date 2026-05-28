@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-primary-900 transition-colors duration-200;
+  }
+
+  .dark body {
+    @apply bg-primary-900 text-surface;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Cards */
+  .card {
+    @apply bg-white dark:bg-primary-800 border border-border dark:border-primary-700 rounded-card shadow-card;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium rounded-btn
+           transition-all duration-200 cursor-pointer border-none
+           hover:-translate-y-px active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-dark px-5 py-3 text-sm;
+  }
+
+  .btn-success {
+    @apply btn bg-success text-white hover:bg-success-dark px-5 py-3 text-sm;
+  }
+
+  .btn-cash {
+    @apply btn bg-transparent text-primary-700 dark:text-primary-200
+           border border-primary-700 dark:border-primary-700
+           hover:bg-primary-100 dark:hover:bg-primary-700 px-5 py-3 text-sm;
+  }
+
+  .btn-secondary {
+    @apply btn bg-transparent text-primary-900 dark:text-surface
+           border border-border dark:border-primary-700
+           hover:bg-muted dark:hover:bg-primary-800 px-5 py-3 text-sm;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-700 px-4 py-2 text-sm;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-primary-700 dark:text-primary-200 px-3 py-2 text-sm;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-btn border border-border dark:border-primary-700
+           bg-surface dark:bg-primary-900 text-primary-900 dark:text-surface
+           text-sm outline-none transition-colors duration-150
+           focus:border-accent dark:focus:border-accent;
+  }
+
+  /* Toggle switch */
+  .toggle {
+    @apply relative inline-flex w-11 h-6 rounded-full cursor-pointer
+           transition-colors duration-200 border-none;
+  }
+
+  .toggle-thumb {
+    @apply absolute w-4.5 h-4.5 bg-white rounded-full top-[3px] transition-all duration-200 shadow-sm;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .data-table th {
+    @apply text-left py-2.5 px-3 text-xs font-semibold uppercase tracking-wide
+           text-primary-200 dark:text-primary-700 border-b border-border dark:border-primary-700;
+  }
+
+  .data-table td {
+    @apply py-3 px-3 border-b border-muted dark:border-primary-800;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-success-light text-success;
+  }
+
+  .badge-neutral {
+    @apply badge bg-muted dark:bg-primary-700 text-primary-700 dark:text-primary-200;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-2.5 w-full px-3 py-2.5 rounded-btn text-sm
+           transition-all duration-150 cursor-pointer border-none text-left;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-primary-800 text-surface font-semibold;
+  }
+
+  .nav-item-inactive {
+    @apply nav-item bg-transparent text-primary-700 dark:text-slate-500 hover:bg-primary-800 hover:text-surface font-normal;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Print styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #print-receipt,
+  #print-receipt * {
+    visibility: visible;
+  }
+
+  #print-receipt {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
